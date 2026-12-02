@@ -27,11 +27,9 @@ The difference between the two is the speaker leakage.
 
 Unweighted accuracy (UA, mean per-class recall) on RAVDESS, 8 emotions, mean ± sd over 3 seeds. Each test set is scored once using the checkpoint picked on validation UA.
 
-| Model | Random split UA | Actor split UA (unseen actors) | Gap |
-|---|---|---|---|
-| MFCC-CNN baseline | 69.8 ± 2.2 | 54.6 ± 6.1 | 15.2 pp |
-| WavLM Base+ frozen + layer-weighted head | 86.5 ± 1.3 | 80.7 ± 2.6 | 5.7 pp |
-| WavLM Base+ fine-tuned | 87.5 ± 2.2 | 79.4 ± 1.6 | 8.1 pp |
+- MFCC-CNN baseline: 54.6 ± 6.1 on unseen actors, 69.8 ± 2.2 on a random split, a gap of 15.2 pp
+- WavLM Base+ frozen + layer-weighted head: 80.7 ± 2.6 on unseen actors, 86.5 ± 1.3 on a random split, a gap of 5.7 pp
+- WavLM Base+ fine-tuned: 79.4 ± 1.6 on unseen actors, 87.5 ± 2.2 on a random split, a gap of 8.1 pp
 
 ![random vs actor split](results/figures/split_comparison.png)
 
@@ -50,12 +48,10 @@ Happy gets confused with surprised and sad with calm. Neutral vs calm, which RAV
 
 Only the 6 emotions shared by both corpora are scored; chance is 16.7%.
 
-| Trained on | Model | In-corpus test | Cross-corpus test |
-|---|---|---|---|
-| RAVDESS actors 1-18 | frozen | 80.7 (8-class, unseen actors) | 30.6 on CREMA-D |
-| RAVDESS actors 1-18 | fine-tuned | 79.4 (8-class, unseen actors) | 44.4 on CREMA-D |
-| CREMA-D, 64 speakers | frozen | 75.0 (6-class, 18 unseen speakers) | 48.8 on RAVDESS |
-| CREMA-D, 64 speakers | fine-tuned | 73.0 (6-class, 18 unseen speakers) | 47.7 on RAVDESS |
+- frozen, trained on RAVDESS actors 1-18: 80.7 (8-class, unseen actors) in-corpus, 30.6 on CREMA-D
+- fine-tuned, trained on RAVDESS actors 1-18: 79.4 (8-class, unseen actors) in-corpus, 44.4 on CREMA-D
+- frozen, trained on CREMA-D, 64 speakers: 75.0 (6-class, 18 unseen speakers) in-corpus, 48.8 on RAVDESS
+- fine-tuned, trained on CREMA-D, 64 speakers: 73.0 (6-class, 18 unseen speakers) in-corpus, 47.7 on RAVDESS
 
 Trained on 64 CREMA-D speakers, the model gets 75.0% on 18 unseen speakers but only about 49% on RAVDESS. Acted RAVDESS and crowd-sourced CREMA-D are different distributions.
 
@@ -63,16 +59,14 @@ Full tables, per-class recall and all confusion matrices are in [results/RESULTS
 
 ## Files
 
-| Path | Description |
-|---|---|
-| `ser/data.py` | downloads RAVDESS (Zenodo) and CREMA-D (GitHub LFS), parses labels, builds splits, loads audio (16 kHz mono, silence-trimmed, peak-normalised) |
-| `ser/models.py` | MFCC-CNN baseline; WavLM Base+ classifier with learnable weights over all 13 layers (SUPERB style), mean pooling and a 2-layer MLP |
-| `ser/train.py` | training loops (early stopping and checkpoint choice on validation UA only), metrics |
-| `scripts/run_experiments.py` | runs all experiments, one JSON per run in `results/runs/`, resumable |
-| `scripts/make_report.py` | tables (`results/RESULTS.md`, `results/summary.json`) and figures (`results/figures/`) |
-| `notebooks/train_colab.ipynb` | Colab notebook that produced the results (built by `tools/build_colab_notebook.py`) |
-| `app/app.py` | Gradio demo: record your voice and get an emotion distribution |
-| `tools/export_space.py` | builds a Hugging Face Space folder in `space/` |
+- `ser/data.py`: downloads RAVDESS (Zenodo) and CREMA-D (GitHub LFS), parses labels, builds splits, loads audio (16 kHz mono, silence-trimmed, peak-normalised)
+- `ser/models.py`: MFCC-CNN baseline; WavLM Base+ classifier with learnable weights over all 13 layers (SUPERB style), mean pooling and a 2-layer MLP
+- `ser/train.py`: training loops (early stopping and checkpoint choice on validation UA only), metrics
+- `scripts/run_experiments.py`: runs all experiments, one JSON per run in `results/runs/`, resumable
+- `scripts/make_report.py`: tables (`results/RESULTS.md`, `results/summary.json`) and figures (`results/figures/`)
+- `notebooks/train_colab.ipynb`: Colab notebook that produced the results (built by `tools/build_colab_notebook.py`)
+- `app/app.py`: Gradio demo: record your voice and get an emotion distribution
+- `tools/export_space.py`: builds a Hugging Face Space folder in `space/`
 
 ## Method
 

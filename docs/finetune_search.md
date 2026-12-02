@@ -1,19 +1,17 @@
 # Choosing the fine-tuning hyper-parameters
 
 The first fine-tuning attempt was *worse* than the frozen model: with encoder LR 5e-5 and no warm-up, the
-training loss reached ~0.00 by epoch 10 while validation UA drifted around 0.65–0.73. With 1,080 training clips
+training loss reached ~0.00 by epoch 10 while validation UA drifted around 0.65-0.73. With 1,080 training clips
 and a 94M-parameter encoder, that is straightforward overfitting.
 
 Four configurations were therefore compared on the **actor split, seed 0, validation set only**
-(actors 19–20). The test actors (21–24) played no part in this choice; test numbers are shown here only
+(actors 19-20). The test actors (21-24) played no part in this choice; test numbers are shown here only
 afterwards, for the record.
 
-| Config | Encoder LR | Head-only warm-up epochs | Epochs | **Val UA** | Test UA (not used for the choice) |
-|---|---|---|---|---|---|
-| A | 5e-5 | 0 | 20 | 0.734 | 0.566 |
-| B | 1e-5 | 1 | 12 | 0.742 | 0.734 |
-| C | 1e-5 | 2 | 20 | 0.773 | 0.770 |
-| **D (chosen)** | **3e-5** | **3** | **12** | **0.781** | 0.812 |
+- A: encoder LR 5e-5, 0 head-only warm-up epochs, 20 epochs, val UA 0.734, test UA 0.566 (not used for the choice)
+- B: encoder LR 1e-5, 1 head-only warm-up epochs, 12 epochs, val UA 0.742, test UA 0.734 (not used for the choice)
+- C: encoder LR 1e-5, 2 head-only warm-up epochs, 20 epochs, val UA 0.773, test UA 0.770 (not used for the choice)
+- D (chosen): encoder LR 3e-5, 3 head-only warm-up epochs, 12 epochs, val UA 0.781, test UA 0.812 (not used for the choice)
 
 Config D is the default in `scripts/run_experiments.py` (`--ft-lr 3e-5 --ft-freeze-epochs 3 --ft-epochs 12`)
 and is what every reported fine-tuning run uses, for both splits and the CREMA-D model.
